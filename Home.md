@@ -53,3 +53,15 @@ recipe_log_path = plp_path + '/recipe_logs/'+date+'.recipes' #Path to recipe_log
 ```
 You need to set `plp_path` to the directory where you have installed the IGRINS PLP for IGRINS or IGRINS-2.  The rest of the paths are automatically set based on `plp_path` but it is possible to modify them if desired.
 
+## Running the IGRINS Absolute Flux Calibrator
+
+Running the IGRINS Absolute Flux Calibrator is very simple.  After your data has been reduced using the IGRINS PLP, you will activate the custom environment and then run the IGRINS or IGRINS-2 script using the date of the reduced night as a command line argument.
+
+For example, to run the IGRINS-2 script on the night of 20250701:
+```
+cd /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator
+conda activate IGRINS_absolute_flux_calibrator
+python absolute_flux_calibrate_igrins2.py 20250701
+```
+
+The script should then automatically process the entire night.
