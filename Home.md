@@ -1,0 +1,55 @@
+Welcome to the IGRINS Absolute Flux Calibrator wiki!
+
+# The IGRINS Absolute Flux Calibrator
+
+The IGRINS Absolute Flux Calibrator is a script designed to be run on [IGRINS](https://igrinscontact.github.io/about/) and [IGRINS-2](https://www.gemini.edu/instrumentation/igrins-2) data reduced by the [IGRINS Pipeline Package (PLP)](https://github.com/igrins/plp) to empirically absolute flux calibrate and telluric correct targets using their associated standard stars that were observed at similar airmass.
+
+Find a bug or have an issue?  [Raise an issue](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/issues) on this git repo 
+or contact Kyle Kaplan (kyle.kaplan@austin.utexas.edu).
+
+## Python Requirements
+
+The various python requirements below are handled when setting up the anaconda environment with the environment.yaml file (see under Installation below).  They are shown here for reference.
+
+* python (v3.11)
+* [muler](https://github.com/OttoStruve/muler) (>=v0.5) 
+* [gollum](https://github.com/BrownDwarf/gollum)
+* [tynt](https://tynt.readthedocs.io/en/latest/)
+* [specutils](https://specutils.readthedocs.io/en/stable/) (>=v2.1)
+* numpy (v1.26.4)
+* scipy
+* astropy
+* matplotlib
+* [astroquery](https://astroquery.readthedocs.io/en/latest/)
+
+## Install
+
+The IGRINS Absolute Flux Calibrator is meant to be installed and run from a custom anaconda environment to ensure ease of installation and compatibility between the various python package requirements.
+
+[Install anaconda or miniconda](https://www.anaconda.com/download) if you have not yet done so.
+
+Clone this git repository 
+```
+cd /path/to/where/you/want/to/store/this/software
+git clone https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator.git
+```
+or [download a zip file](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/archive/refs/heads/master.zip) and expand it where you want the software to be on your machine.
+
+Create the anaconda environment for running the IGRINS Absolute Flux Calibrator.  Here we give the environment the name `IGRINS_absolute_flux_calibrator` but you can give it any name you like.
+```
+cd /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator
+conda env create --name IGRINS_absolute_flux_calibrator --file=environment.yaml
+```
+Anaconda will take a few minutes to create the new environment and install the necessary python packages.  Before you run the IGRINS Absolute Flux Calibrator, you will need to activate this environment.
+
+There are two scripts.  One for IGRINS and one for IGRINS-2 called `absolute_flux_calibrate_igrins.py` and `absolute_flux_calibrate_igrins2.py` respectively.  You will need to set the paths for one or both scripts that you intend to run.  If you open one of the scripts in a text editor, you will see near the top the following:
+```
+#USER MODIFY THESE PATHS
+plp_path = '/Users/kk25239/Desktop/plp-igrins2' #Path to the to IGRINS-2 Pipeline
+outdata_path = plp_path + '/outdata/'+date #Path to the outdata directory
+#plots_path =  plp_path + '/test_std_star_fitting_diagnostic_plots' #Path where diagnostic plots are saved 
+plots_path = outdata_path #For simplicity can just be the same as outdata_path
+recipe_log_path = plp_path + '/recipe_logs/'+date+'.recipes' #Path to recipe_logs files used by the PLP
+```
+You need to set `plp_path` to the directory where you have installed the IGRINS PLP for IGRINS or IGRINS-2.  The rest of the paths are automatically set based on `plp_path` but it is possible to modify them if desired.
+
