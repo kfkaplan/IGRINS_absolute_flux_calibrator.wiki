@@ -4,6 +4,8 @@ Welcome to the IGRINS Absolute Flux Calibrator wiki!
 
 The IGRINS Absolute Flux Calibrator is a script designed to be run on [IGRINS](https://igrinscontact.github.io/about/) and [IGRINS-2](https://www.gemini.edu/instrumentation/igrins-2) data reduced by the [IGRINS Pipeline Package (PLP)](https://github.com/igrins/plp) to empirically absolute flux calibrate and telluric correct targets using their associated standard stars that were observed at similar airmass.
 
+Absolute flux calibration is converting astronomical data taken with an instrument at the telescope into physical units (e.g. erg s-1 cm-2 ster-1)
+
 Find a bug or have an issue?  [Raise an issue](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/issues) on this git repo 
 or contact Kyle Kaplan (kyle.kaplan@austin.utexas.edu).
 
