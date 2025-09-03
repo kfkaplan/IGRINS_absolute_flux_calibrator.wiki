@@ -4,8 +4,6 @@ Welcome to the IGRINS Absolute Flux Calibrator wiki!
 
 The IGRINS Absolute Flux Calibrator is a script designed to be run on [IGRINS](https://igrinscontact.github.io/about/) and [IGRINS-2](https://www.gemini.edu/instrumentation/igrins-2) data reduced by the [IGRINS Pipeline Package (PLP)](https://github.com/igrins/plp) to empirically absolute flux calibrate and telluric correct targets using their associated standard stars that were observed at similar airmass.
 
-Absolute flux calibration is converting astronomical data taken with an instrument at the telescope into physical units (e.g. erg s-1 cm-2 ster-1)
-
 Find a bug or have an issue?  [Raise an issue](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/issues) on this git repo 
 or contact Kyle Kaplan (kyle.kaplan@austin.utexas.edu).
 
@@ -94,4 +92,30 @@ conda activate IGRINS_absolute_flux_calibrator
 python /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator/absolute_flux_calibrate_igrins2.py $UTDATE
 conda deactivate
 ```
+
+# Description of Methods
+
+## Absolute Flux Calibration
+
+
+Absolute flux calibration is converting astronomical data taken with an instrument at the telescope into physical units (e.g. erg s-1 cm-2 ster-1).
+
+Why absolute flux calibrate your data?
+* Compare data directly to data from other observations, instruments, and facilities
+* Compare data to physical models
+* Measure the column density of a species in the upper level of a transition of an emission line
+* Absolute intensity can be useful for diagnostics (e.g. counting UV ionizing photons)
+* Provides information on variable sources
+* Standard candles
+
+The IGRINS Absolute Flux Calibrator uses observations of a standard star taken at similar airmass and observation conditions as the science target to empirically telluric correct and absolute flux calibrated reduced IGRINS and IGRINS-2 data.  It does this by estimating the fraction of light through the slit for the science target and standard star, and estimating the intrinsic spectrum of the standard star using a grid of stellar atmosphere models.
+
+## Previous method done with the IGRINS PLP - the .spec_a0v.fits files
+
+The [IGRINS PLP](https://github.com/igrins/plp) does a simple "quick look" telluric correction and relative flux calibration by dividing the science target spectrum by the standard star spectrum and then multiplying by a [R. Kuruz model synthetic spectrum of Vega](http://kurucz.harvard.edu/stars.html).  This is the final step in the data reduction process and the PLP outputs the result as multi-extension fits files called .spec_a0v.fits.  Details on the .spec_a0v.fits extensions can be found for [IGRINS here](https://github.com/igrins/plp/wiki/PLP-Data-Reduction-Products) and [IGRINS-2 here](https://github.com/igrins/plp/wiki/IGRINS%E2%80%902-Pipeline-Data-Reduction-Products).
+
+This method has the following limitations:
+* It assumes every standard star is spectral type A0V with an intrinsic spectrum matching Vega, not allowing for variation in spectral  stellar parameters, spectral type, or H I line profiles.  Vega is viewed from Earth nearly pole on so its H I line profiles are narrow without any significant rotational broadening.  Many standard stars are fast rotators so their H I line profiles are significantly broader than the H I lines in the synthetic Vega spectrum.
+* It does not account for the loss of light from stellar sources (both target and standard) on the edges of the slit.
+* The brightness of the standard star and exposure times for target and standard are not accounted for.
 
