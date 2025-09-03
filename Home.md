@@ -99,16 +99,38 @@ When the IGRINS Absolute Flux Calibrator is finished running, it saves its resul
 
 The .flux_a0v.fits files have the following extensions.  For IGRINS, the extension names are stored in the header keyword EXTNAME.  For IGRINS-2, the extension names are stored in the header keyword EXTDESC:
 
-1. SPEC_DIVIDE_AOV – Absolute flux calibrated and telluric corrected target spectrum.
-2. SPEC_DIVIDE_AOV_VARIANCE – Variance for extension 1.
-3. WAVELENGTH – Wavelength in microns.
-4. TGT_SPEC – Target spectrum.  Same as the target's .spec.fits file.
-5. TGT_SPEC_VARIANCE – Variance of target spectrum.  Same as the target's .variance.fits file.
-6. A0V_SPEC – Standard star spectrum.  Same as the standard star's .spec.fits file.
-7. A0V_SPEC_VARIANCE – Variance of standard star spectrum.   Same as the standard star's .variance.fits file.
-8. A0V_MODEL_SPEC – Best fit synthetic Phoenix model spectrum.
-9. TGT_THROUGHPUT – Estimated fractional slit throughput for target spectrum
-10. A0V_THROUGHPUT – Estimated fractional slit throughput for standard star spectrum
+| Extension Number | <p> Extension Name <br> (header keyword EXTNAME for IGRINS and EXTDESC for IGRINS-2) </p>  |  Description |
+| ------------- | ------------- | ------------- |
+| 1 | SPEC_DIVIDE_AOV | Absolute flux calibrated and telluric corrected target spectrum.  The units are erg s-1 cm-2 micron-1. |
+| 2 | SPEC_DIVIDE_AOV_VARIANCE | Variance for extension 1. |
+| 3 | WAVELENGTH | Wavelength in microns. |
+| 4 | TGT_SPEC | Target spectrum.  Same as the target's .spec.fits file. |
+| 5 | TGT_SPEC_VARIANCE | Variance of target spectrum.  Same as the target's .variance.fits file. |
+| 6 | A0V_SPEC | Standard star spectrum.  Same as the standard star's .spec.fits file. |
+| 7 | A0V_SPEC_VARIANCE | Variance of standard star spectrum.   Same as the standard star's .variance.fits file. |
+| 8 | A0V_MODEL_SPEC |  Best fit synthetic Phoenix model spectrum. |
+| 9 | TGT_THROUGHPUT | Estimated fractional slit throughput for target spectrum |
+| 10 | A0V_THROUGHPUT | Estimated fractional slit throughput for standard star spectrum |
+
+
+The primary fits header (extension 0) stores the following keywords relevant to the absolute flux calibration:
+
+| Header Keyword | Description |
+| ------------- | ------------- |
+| FTTOTEXP | Total exposure time ON target in seconds |
+| FSTOTEXP | Total exposure time ON standard star in seconds |
+| FTTPM | Target slit throughput linear fit coefficient m for target throughput m*(1/wave[um]+b |
+| FTTPB | Target slit throughput linear fit coefficient b for target throughput m*(1/wave[um]+b |
+| FSTPM | Standard star slit throughput linear fit coefficient m for target throughput m*(1/wave[um]+b |
+| FSTPB | Standard star slit throughput linear fit coefficient b for target throughput m*(1/wave[um]+b |
+| FMTEFF | Best fit standard star model effective temperature Teff (K) |
+| FMLOGG | Best fit standard star model surface gravity log(g) |
+| FMZ | Best fit standard star model metallicity |
+| FMROTV | Best fit standard star model rotational velocity (km/s) |
+| FMRADV | Best fit standard star model radial velocity (km/s) |
+| FMALPHA | Best fit standard star model alpha, H I line depth scale power (fudge factor) |
+| FTHMAG | Target synthetic H band magnitude |
+| FTKMAG | Target synthetic K band magnitude |
 
 
 # Description of Methods
