@@ -88,9 +88,10 @@ The script should then automatically process the entire night.
 
 The IGRINS Absolute Flux Calibrator can easily be run as part of a shell script.
 
-If you are reducing your own data with the [text](https://github.com/igrins/plp), you can add the following to the end of your shell script `run.sh` used to run the PLP to automatically run the IGRINS Absolute Flux Calibrator after the data are reduced:
+If you are reducing your own data with the [IGRINS PLP](https://github.com/igrins/plp), you can add the following to the end of your shell script `run.sh` used to run the PLP to automatically run the IGRINS Absolute Flux Calibrator after the data are reduced:
 ```
 conda activate IGRINS_absolute_flux_calibrator
 python /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator/absolute_flux_calibrate_igrins2.py $UTDATE
 conda deactivate
 ```
+
