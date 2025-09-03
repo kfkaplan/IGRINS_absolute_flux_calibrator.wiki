@@ -30,16 +30,24 @@ The IGRINS Absolute Flux Calibrator is meant to be installed and run from a cust
 
 [Install anaconda or miniconda](https://www.anaconda.com/download) if you have not yet done so.
 
-Clone this git repository 
+Go to the directory you want to put the repo:
 ```
 cd /path/to/where/you/want/to/store/this/software
+```
+Clone the repository:
+```
 git clone https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator.git
 ```
 or [download a zip file](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/archive/refs/heads/master.zip) and expand it where you want the software to be on your machine.
 
 Create the anaconda environment for running the IGRINS Absolute Flux Calibrator.  Here we give the environment the name `IGRINS_absolute_flux_calibrator` but you can give it any name you like.
+
+First go to the repository directory:
 ```
 cd /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator
+```
+Create the environment:
+```
 conda env create --name IGRINS_absolute_flux_calibrator --file=environment.yaml
 ```
 Anaconda will take a few minutes to create the new environment and install the necessary python packages.  Before you run the IGRINS Absolute Flux Calibrator, you will need to activate this environment.
@@ -59,11 +67,30 @@ You need to set `plp_path` to the directory where you have installed the IGRINS 
 
 Running the IGRINS Absolute Flux Calibrator is very simple.  After your data has been reduced using the IGRINS PLP, you will activate the custom environment and then run the IGRINS or IGRINS-2 script using the date of the reduced night as a command line argument.
 
-For example, to run the IGRINS-2 script on the night of 20250701:
+For example, to run the IGRINS-2 script on the night of 20250701...
+
+Go to the directory of the repository:
 ```
 cd /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator
+```
+Activate the environment:
+```
 conda activate IGRINS_absolute_flux_calibrator
+```
+Run the script for the night (here we use 20250701 as an example):
+```
 python absolute_flux_calibrate_igrins2.py 20250701
 ```
 
 The script should then automatically process the entire night.
+
+## Running the IGRINS Absolute Flux Calibrator automatically as part of the IGRINS PLP data reduction
+
+The IGRINS Absolute Flux Calibrator can easily be run as part of a shell script.
+
+If you are reducing your own data with the [text](https://github.com/igrins/plp), you can add the following to the end of your shell script `run.sh` used to run the PLP to automatically run the IGRINS Absolute Flux Calibrator after the data are reduced:
+```
+conda activate IGRINS_absolute_flux_calibrator
+python /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator/absolute_flux_calibrate_igrins2.py $UTDATE
+conda deactivate
+```
