@@ -2,7 +2,18 @@ Welcome to the IGRINS Absolute Flux Calibrator wiki!
 
 # The IGRINS Absolute Flux Calibrator
 
-The IGRINS Absolute Flux Calibrator is a script designed to be run on [IGRINS](https://igrinscontact.github.io/about/) and [IGRINS-2](https://www.gemini.edu/instrumentation/igrins-2) data reduced by the [IGRINS Pipeline Package (PLP)](https://github.com/igrins/plp) to empirically absolute flux calibrate and telluric correct targets using their associated standard stars that were observed at similar airmass.
+Absolute flux calibration is converting astronomical data taken with an instrument at the telescope into physical units (e.g. erg s-1 cm-2 micron-1).
+
+Why absolute flux calibrate your data?
+* Compare data directly to data from other observations, instruments, and facilities
+* Compare data to physical models
+* Measure the column density of a species in the upper level of a transition of an emission line
+* Absolute intensity can be useful for diagnostics (e.g. counting UV ionizing photons)
+* Provides target brightness information on variable sources or standard candles
+
+The IGRINS Absolute Flux Calibrator is a script designed to be run on [IGRINS](https://igrinscontact.github.io/about/) and [IGRINS-2](https://www.gemini.edu/instrumentation/igrins-2) data reduced by the [IGRINS Pipeline Package (PLP)](https://github.com/igrins/plp) to empirically absolute flux calibrate and telluric correct targets using their associated standard stars that were observed at similar airmass.  It does this by estimating the fraction of light through the slit for the science target and standard star, and estimating the intrinsic spectrum of the standard star using a grid of stellar atmosphere models.  
+
+Below we describe how to install and run the IGRINS Absolute Flux Calibrator and the resulting data products.  We describe our methodology in detail afterwards.
 
 Find a bug or have an issue?  [Raise an issue](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/issues) on this git repo 
 or contact Kyle Kaplan (kyle.kaplan@austin.utexas.edu).
@@ -133,22 +144,7 @@ The primary fits header (extension 0) stores the following keywords relevant to 
 | FTKMAG | Target synthetic K band magnitude |
 
 
-# Description of Methods
-
-## Absolute Flux Calibration
-
-
-Absolute flux calibration is converting astronomical data taken with an instrument at the telescope into physical units (e.g. erg s-1 cm-2 ster-1).
-
-Why absolute flux calibrate your data?
-* Compare data directly to data from other observations, instruments, and facilities
-* Compare data to physical models
-* Measure the column density of a species in the upper level of a transition of an emission line
-* Absolute intensity can be useful for diagnostics (e.g. counting UV ionizing photons)
-* Provides information on variable sources
-* Standard candles
-
-The IGRINS Absolute Flux Calibrator uses observations of a standard star taken at similar airmass and observation conditions as the science target to empirically telluric correct and absolute flux calibrated reduced IGRINS and IGRINS-2 data.  It does this by estimating the fraction of light through the slit for the science target and standard star, and estimating the intrinsic spectrum of the standard star using a grid of stellar atmosphere models.
+# Description of Methodology
 
 ## Previous method done with the IGRINS PLP - the .spec_a0v.fits files
 
@@ -159,6 +155,6 @@ This method has the following limitations:
 * It does not account for the loss of light from stellar sources (both target and standard) on the edges of the slit.
 * The brightness of the standard star and exposure times for target and standard are not accounted for.
 
-The IGRINS Absolute Flux Calibrator is designed to be an update to this method, and address the above limitations.
+The IGRINS Absolute Flux Calibrator is designed to be an update to this method and address its limitations.
 
 ## 
