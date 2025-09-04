@@ -196,7 +196,8 @@ We estimate the fraction of light from the star through the slit for every echel
 
 ## Characterizing the standard star spectrum
 
-Estimating the intrinsic spectrum of the standard star is crucial for getting an absolute flux calibration.  We do this by finding the best fit synthetic spectrum from the [Phoenix stellar atmosphere model grid by Husser et al. (2013)](https://phoenix.astro.physik.uni-goettingen.de).  This is a multi-step iterative process, so we will explain each step in detail.
+Estimating the intrinsic spectrum of the standard star is crucial for getting an absolute flux calibration.  We do this by finding the best fit synthetic spectrum from the [Phoenix stellar atmosphere model grid by Husser et al. (2013)](https://phoenix.astro.physik.uni-goettingen.de).  The model grid covers a range of stellar parameters including effective temperature (T<sub>eff</sub>), surface gravity (log(g)), and metallicity (Z).  Additionally we adjust the rotational velocity (v<sub>rot</sub>), and radial velocity (v<sub>rad</sub>) when fitting the grid to the standard star.  This is a multi-step iterative process, so we will explain each step in detail.
 
 ### Finding the effective temperature of the standard star
 
+Star T<sub>eff</sub>) has traditionally been determined using a color index.  We adopt a similar but more brute force approach.  We performed synthetic photometry on the Phoenix grid and calculated the B, V, J, H, and K band magnitudes for each point on the grid and the B-V, J-V, H-V, and K-V colors.  We query [Simbad](https://simbad.cds.unistra.fr/simbad/) for the empirical photometric magnitudes of the standard star and calculate the same B-V, J-V, H-V, and K-V colors.  We then do a simple chi-squared minimization comparing the star's colors to the grid to find the best fit grid point's T<sub>eff</sub> which we then keep fixed for the rest of the process.
