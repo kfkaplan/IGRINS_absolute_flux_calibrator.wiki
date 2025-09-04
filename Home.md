@@ -196,7 +196,7 @@ We estimate the fraction of light from the star through the slit for every echel
 
 ## Characterizing the standard star spectrum
 
-Estimating the intrinsic spectrum of the standard star is crucial for getting an absolute flux calibration.  We do this by finding the best fit synthetic spectrum from the [Phoenix stellar atmosphere model grid by Husser et al. (2013)](https://phoenix.astro.physik.uni-goettingen.de).  The model grid covers a range of stellar parameters including effective temperature (T<sub>eff</sub>), surface gravity (log(g)), and metallicity (Z).  Additionally we adjust the rotational velocity (v<sub>rot</sub>), and radial velocity (v<sub>rad</sub>) when fitting the grid to the standard star.  This is a multi-step iterative process, so we will explain each step in detail.
+Estimating the intrinsic spectrum of the standard star is crucial for getting an absolute flux calibration.  We do this by finding the best fit synthetic spectrum from the [Phoenix stellar atmosphere model grid by Husser et al. (2013)](https://phoenix.astro.physik.uni-goettingen.de).  The model grid covers a range of stellar parameters including effective temperature (T<sub>eff</sub>), surface gravity (log(g)), and metallicity (Z).  We interpolate the model grid to create intermediate grid points to sample the stellar parameters more finely.   Additionally we adjust the rotational velocity (v<sub>rot</sub>), and radial velocity (v<sub>rad</sub>) when fitting the grid to the standard star.  This is a multi-step iterative process, so we will explain each step in detail.
 
 ### Finding the effective temperature of the standard star
 
@@ -206,4 +206,23 @@ Star T<sub>eff</sub> has traditionally been determined using a color index.  We 
 
 Most of the standard stars we use are spectral type A0V or similar.  These hot stars are mostly free of narrow metal absorption lines in the NIR H and K bands, but do have prominent H I absorption lines.  Fitting the profiles of several broad H I lines is how we fit the rest of the stellar parameters from the grid to the standard star.  Unfortunately, the standard star spectrum is filled with narrow telluric absorption features from the Earth's atmosphere which interfere with our fits.  To best get the H I line profile shapes, we first apply a crude telluric correction to the standard star spectrum, and then apply a smoothing algorithm to try to reduce residuals from the correction. 
 
-We use a telluric model from the [NASA Planetary Spectrum Generator](https://psg.gsfc.nasa.gov) that covers the NIR H and K bands (1.4-2.5 microns).  There are four molecules with significant telluric absorption features in this wavelength range: H<sub>2</sub>O, CO<sub>2</sub>, CH<sub>4</sub>, and N<sub>2</sub>O; which can be varied separately.
+The IGRINS PLP performs a continuum fit to the standard star spectrum.  Normalizing the standard star spectrum by this fit results in a spectrum that is approximately just the emperical telluric absorption, which is convenient for fitting a telluric model.  The empirical telluric absorption can be recovered from the .spec_a0v.fits files by dividing extension 9 by extension 1.
+
+We use a telluric model from the [NASA Planetary Spectrum Generator](https://psg.gsfc.nasa.gov) that covers the NIR H and K bands (1.4-2.5 microns).  There are four molecules with significant telluric absorption features in this wavelength range: H<sub>2</sub>O, CO<sub>2</sub>, CH<sub>4</sub>, and N<sub>2</sub>O; which can be varied independently.  We vary the column density of each molecule by scaling by a power law. Each molecule is scaled in succession and a chisqure minimization is done to find the best fit for that molecule.  The telluric model is allowed to shift in wavelength slightly. The cumulative best fit telluric transmission is updated for each molecule that is fit, and this process is repeated over 4 iterations to converge to a best fit.  This telluric model and fitting routine is not meant to provide a good fit, but just a quick approximation which can be used to later to correct the telluric absorption features and smooth the standard star's spectrum.
+
+Below you can see the typical result we get from fitting the telluric model.  It is not perfect, but just needs to be "good enough" to allow us to smooth out the H I line profiles.
+
+<img width="720" height="360" alt="image" src="https://github.com/user-attachments/assets/26373066-d4d0-4304-96f4-8781b448e274" />
+<br> 
+<img width="460" height="345" alt="image" src="https://github.com/user-attachments/assets/8ebdbfa6-7463-4002-a118-2518d2f60aae" />
+<img width="460" height="345" alt="image" src="https://github.com/user-attachments/assets/12158c5b-b683-4c68-9edb-6cc447b66344" />
+
+### Using the Pheonix model grid to fit smoothed H I line profiles
+
+After applying the crude telluric correction, we smooth the standard star spectrum and isolate two of the H I lines:  Br-14 and Br-gamma which span the H and K bands and are relatively free of tellurics.  These are the two H I line profiles we fit the model grid to.  We normalize to the continuum around each line so that we are fitting only the line profiles themselves.
+
+To fit the model grid, we adopt an iterative approach.  We have already fixed T<sub>eff</sub> so we vary log(g) and Z in the model grid to find the best fit.  We then take the best fit and vary v<sub>rot</sub>, v<sub>rad</sub>, and a power law scaling "fudge factor" to the line depths we call "alpha."  Alpha accounts for variation in the line depths between standard stars not accounted for in the models.  We iterate between fitting the model grid and v<sub>rot</sub>, v<sub>rad</sub>, and alpha until the fit converges or we reach a maximum of 10 iterations.
+
+<img width="356" height="267" alt="image" src="https://github.com/user-attachments/assets/87f8571e-4ecf-40b0-8f22-6a649ecb46af" />
+<img width="356" height="267" alt="image" src="https://github.com/user-attachments/assets/0249eaf2-fad1-4489-8a1e-85dc95ae6c34" />
+
