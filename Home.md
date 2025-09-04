@@ -193,3 +193,10 @@ We estimate the fraction of light from the star through the slit for every echel
 
 <img width="481" height="361" alt="image" src="https://github.com/user-attachments/assets/3cf43c5a-9017-4a2e-b4e4-e6d568d73c15" />
 <img width="461" height="346" alt="image" src="https://github.com/user-attachments/assets/2cf59e2b-8691-470e-b122-0d63e0a8a330" />
+
+## Characterizing the standard star spectrum
+
+Estimating the intrinsic spectrum of the standard star is crucial for getting an absolute flux calibration.  We do this by finding the best fit synthetic spectrum from the [Phoenix stellar atmosphere model grid by Husser et al. (2013)](https://phoenix.astro.physik.uni-goettingen.de).  This is a multi-step iterative process, so we will explain each step in detail.
+
+### Finding the effective temperature of the standard star
+
