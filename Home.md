@@ -234,11 +234,11 @@ We then carry out the emperical absolute flux calibration and telluric correctio
 
 The result is in flux units of  erg s-1 cm-2 micron-1.
 
-The first half of this wiki gives the details of the resulting .flux_a0v.fits data product, its extensions, and fits header keywords storing details about the fit.
+The details of the resulting .flux_a0v.fits data product, its extensions, and fits header keywords storing details about the fit can be [found here](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/wiki#data-products---the-flux_a0vfits-files).
 
 ### Synthetic photometry of the science target
 
-The final step we do is synthetic photometry on the absolute flux calibrated spectrum of the science target.  We calculate the H and K band magnitudes.  These serve as a check on how good the absolute flux calibration is, since the magnitudes can be directly compared to the 2MASS magnitudes in Simbad for most targets.  The synthetic photometry is stored in the extension 0 (primary) fits header of the .flux_a0v.fits file.  We have found for non-variable targets, our precision is within 0.1 to 0.2 magnitudes of the 2MASS H and K band magnitudes.  Under good conditions, we can get within < 0.1 magnitudes.  Many science targets are variable so this comparison is not always accurate, but does provide a good sanity check
+The final step we do is synthetic photometry on the absolute flux calibrated spectrum of the science target.  We calculate the H and K band magnitudes.  These serve as a check on how good the absolute flux calibration is, since the magnitudes can be directly compared to the 2MASS magnitudes in Simbad for most targets.  The synthetic photometry is stored in the extension 0 (primary) fits header of the .flux_a0v.fits file.  We have found for non-variable targets, our precision is within 0.1 to 0.2 magnitudes of the 2MASS H and K band magnitudes.  Under good conditions, we can get within < 0.1 magnitudes.  Many science targets are variable so this comparison is not always accurate, but does provide a good sanity check.
 
 ## Caveats
 
