@@ -226,3 +226,28 @@ To fit the model grid, we adopt an iterative approach.  We have already fixed T<
 <img width="356" height="267" alt="image" src="https://github.com/user-attachments/assets/87f8571e-4ecf-40b0-8f22-6a649ecb46af" />
 <img width="356" height="267" alt="image" src="https://github.com/user-attachments/assets/0249eaf2-fad1-4489-8a1e-85dc95ae6c34" />
 
+The final best fit model synthetic spectrum then scaled to the known V band magnitude of the standard star, and now represents our best guess at what the standard star's intrinsic spectrum is.  Be aware this model grid fit is not meant to get the stellar parameters of the standard star.  We suspect many of the stellar parameters are degenerate.  We just want a good approximation of its intrinsic spectrum for absolute flux calibration.
+
+We then carry out the emperical absolute flux calibration and telluric correction of the science target spectrum using the equation we showed earlier:   
+
+<img width="670" height="494" alt="image" src="https://github.com/user-attachments/assets/51e6eba1-c843-4399-9db3-ecfb45ee2358" />
+
+The result is in flux units of  erg s-1 cm-2 micron-1.
+
+The first half of this wiki gives the details of the resulting .flux_a0v.fits data product, its extensions, and fits header keywords storing details about the fit.
+
+### Synthetic photometry of the science target
+
+The final step we do is synthetic photometry on the absolute flux calibrated spectrum of the science target.  We calculate the H and K band magnitudes.  These serve as a check on how good the absolute flux calibration is, since the magnitudes can be directly compared to the 2MASS magnitudes in Simbad for most targets.  The synthetic photometry is stored in the extension 0 (primary) fits header of the .flux_a0v.fits file.  We have found for non-variable targets, our precision is within 0.1 to 0.2 magnitudes of the 2MASS H and K band magnitudes.  Under good conditions, we can get within < 0.1 magnitudes.  Many science targets are variable so this comparison is not always accurate, but does provide a good sanity check
+
+## Caveats
+
+While we aim to get good absolute flux calibration, there are some things to look out for.  These are issues that will affect how many photons from the target and standard star make it to the spectrometry.  We list some issues to look out for below in no particular order:
+
+* Poor weather.  Specifically, clouds are the biggest issue.  Especially patchy variable cloud obscuration of the target and/or standard star.  A good absolute flux calibration must be taken in good conditions.
+* The science target and standard star are not observed at the same airmass.  This mostly affects the telluric correction, but atmospheric extinction might also be an issue.
+* Rapidly changing atmospheric conditions.  Specifically if the humidity chages significantly that will affect the telluric correction, and changes in the transparency will affect the number of photons reaching the detectors.
+* Highly variable seeing.  This usually comes with poor weather or wind.  The estimation of the fraction of light from a source through the slit tries to compensate for this but if the seeing changes significantly over the course of an observation, it makes it difficult to know the true mean PSF of the source on the slit.
+* Poor telescope guiding.  If a source falls off the slit, the flux calibration will be less accurate.
+
+Even in poor conditions, running this absolute flux calibration code might be useful depending on your science case since the result might still be a good "relative" flux calibration if you assume e.g. thin clouds are gray absorbers.
