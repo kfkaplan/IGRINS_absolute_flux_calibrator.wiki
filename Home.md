@@ -242,7 +242,7 @@ The final step we do is synthetic photometry on the absolute flux calibrated spe
 
 ## Caveats
 
-While we aim to get good absolute flux calibration, there are some things to look out for.  These are issues that will affect how many photons from the target and standard star make it to the spectrometry.  We list some issues to look out for below in no particular order:
+While we aim to get good absolute flux calibration, there are some things to look out for.  These are issues that will affect how many photons from the target and standard star make it to the spectrometer.  We list some issues to look out for below in no particular order:
 
 * Poor weather.  Specifically, clouds are the biggest issue.  Especially patchy variable cloud obscuration of the target and/or standard star.  A good absolute flux calibration must be taken in good conditions.
 * The science target and standard star are not observed at the same airmass.  This mostly affects the telluric correction, but atmospheric extinction might also be an issue.
