@@ -23,7 +23,7 @@ or contact Kyle Kaplan (kyle.kaplan@austin.utexas.edu).
 The various python requirements below are handled when setting up the anaconda environment with the environment.yaml file (see under Installation below).  They are shown here for reference.
 
 * python (v3.11)
-* [muler](https://github.com/OttoStruve/muler) (>=v0.5) 
+* [muler](https://github.com/OttoStruve/muler) (>=v0.5.3) 
 * [gollum](https://github.com/BrownDwarf/gollum)
 * [tynt](https://tynt.readthedocs.io/en/latest/)
 * [specutils](https://specutils.readthedocs.io/en/stable/) (>=v2.1)
@@ -221,7 +221,7 @@ Below you can see the typical result we get from fitting the telluric model.  It
 
 After applying the crude telluric correction, we smooth the standard star spectrum and isolate two of the H I lines:  Br-14 and Br-gamma which span the H and K bands and are relatively free of tellurics.  These are the two H I line profiles we fit the model grid to.  We normalize to the continuum around each line so that we are fitting only the line profiles themselves.
 
-To fit the model grid, we adopt an iterative approach.  We have already fixed T<sub>eff</sub> so we vary log(g) and Z in the model grid to find the best fit.  We then take the best fit and vary v<sub>rot</sub>, v<sub>rad</sub>, and a power law scaling "fudge factor" to the line depths we call "alpha."  Alpha accounts for variation in the line depths between standard stars not accounted for in the models.  We iterate between fitting the model grid and v<sub>rot</sub>, v<sub>rad</sub>, and alpha until the fit converges or we reach a maximum of 10 iterations.
+To fit the model grid, we adopt an iterative approach.  We have already fixed T<sub>eff</sub> so we vary log(g) and Z in the model grid to find the best fit.  We then take the best fit and vary v<sub>rot</sub> and v<sub>rad</sub>.  We iterate between fitting the model grid and v<sub>rot</sub>, v<sub>rad</sub> until the fit converges or we reach a maximum of 10 iterations.
 
 <img width="356" height="267" alt="image" src="https://github.com/user-attachments/assets/87f8571e-4ecf-40b0-8f22-6a649ecb46af" />
 <img width="356" height="267" alt="image" src="https://github.com/user-attachments/assets/0249eaf2-fad1-4489-8a1e-85dc95ae6c34" />
