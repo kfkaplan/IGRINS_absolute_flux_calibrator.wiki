@@ -99,9 +99,19 @@ The IGRINS Absolute Flux Calibrator can easily be run as part of a shell script.
 
 If you are reducing your own data with the [IGRINS PLP](https://github.com/igrins/plp), you can add the following to the end of your shell script `run.sh` used to run the PLP to automatically run the IGRINS Absolute Flux Calibrator after the data are reduced:
 ```
+source $HOME/anaconda3/etc/profile.d/conda.sh
 conda activate IGRINS_absolute_flux_calibrator
 python /path/to/where/you/want/to/store/this/software/IGRINS_absolute_flux_calibrator/absolute_flux_calibrate_igrins2.py $UTDATE
 conda deactivate
+```
+
+Note that you might need to adjust the line
+```
+source $HOME/anaconda3/etc/profile.d/conda.sh
+```
+depending on your base or IGRINS PLP anaconda environment.  If you are running the IGRINS PLP in a specific environment, activate that environment.  You can then find the location of your anaconda path by typing `which anaconda` or `which python` into the terminal.  This will return something like `/Users/USERNAME/anaconda3/bin/anaconda`.  You want the part of the path up to to `anaconda3` and then append to that `/etc/profile.d/conda.sh` so that your line says something like:
+```
+source /Users/USERNAME/anaconda3/etc/profile.d/conda.sh
 ```
 
 ## Data Products - the .flux_a0v.fits files
